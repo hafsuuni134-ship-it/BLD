@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLife - Help & Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        
+        .header-block {
+            background-color: #D2143A;
+            border-bottom: 2px solid #b00f2e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-text h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D2143A;
+            background-color: #ffffff;
+        }
+
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+       
+        .page-header-title {
+            text-align: center;
+            padding: 50px 0 30px 0;
+        }
+
+        .page-header-title h2 {
+            color: #D2143A;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header-title p {
+            color: #666666;
+            font-size: 18px;
+        }
+
+       
+        .main-help-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        
+        .faq-clean-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-clean-card:hover {
+            transform: translateX(5px);
+        }
+
+        .faq-clean-card h3 {
+            color: #D2143A;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-clean-card p {
+            color: #4b5563;
+            font-size: 16px;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 12px;
+            margin-top: 5px;
+            text-align: justify;
+        }
+
+        
+        .bottom-comment-section {
+            margin-top: 20px;
+            padding-bottom: 60px;
+        }
+
+        .custom-question-box {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 100%;
+        }
+
+        .custom-question-box h4 {
+            color: #222222;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 2px solid #D2143A;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .textbook-input-field {
+            width: 100%;
+            height: 130px;
+            padding: 15px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 16px;
+            resize: none;
+            margin-bottom: 20px;
+            font-family: inherit;
+            background-color: #fbfbfb;
+            transition: 0.3s;
+        }
+
+        .textbook-input-field:focus {
+            outline: none;
+            border-color: #D2143A;
+            background-color: #ffffff;
+        }
+
+        .ask-btn {
+            background-color: #D2143A;
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        .ask-btn:hover {
+            background-color: #b00f2e;
+        }
+
+        
+        .footer-block {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 35px 0;
+            text-align: center;
+            border-top: 3px solid #D2143A;
+        }
+
+        .brand-highlight {
+            color: #D2143A;
+            font-weight: 700;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 15px); 
+                left: -5%;
+                width: 110%;
+                background-color: #D2143A;
+                flex-direction: column;
+                gap: 0;
+                max-height: 0; /* Qari bilowga hore */
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+                border-radius: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #D2143A;
+                background-color: #ffffff;
+            }
+
+            
+            .menu-toggle:checked ~ .nav-links {
+                max-height: 350px; 
+            }
+
+            .page-header-title {
+                padding: 30px 0 15px 0;
+            }
+
+            .page-header-title h2 {
+                font-size: 28px;
+            }
+
+            .page-header-title p {
+                font-size: 15px;
+            }
+
+            .faq-clean-card {
+                padding: 20px;
+            }
+
+            .faq-clean-card h3 {
+                font-size: 18px;
+            }
+
+            .faq-clean-card p {
+                font-size: 14.5px;
+            }
+
+            .custom-question-box {
+                padding: 20px;
+            }
+
+            .custom-question-box h4 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <div class="header-block">
+        <div class="container header-container">
+            <div class="logo-text">
+                <h1>BloodLife</h1>
+            </div>
+
+            
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="gallery.html">Gallery & Data</a>
+                <a href="booking.html">Booking</a>
+                <a href="help.html" class="active">Help</a>
+                <a href="about.html">About Us</a>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="container">
+        <div class="page-header-title">
+            <h2>Help & Support Center</h2>
+            <p>Xogta muhiimka ah iyo xeerarka guud ee nidaamka gurmadka dhiig-bixinta.</p>
+        </div>
+    </div>
+
+    
+    <div class="container">
+        <div class="main-help-wrapper">
+
+           
+            <div class="faq-clean-card">
+                <h3><span>•</span> Medical Eligibility (Yaa dhiig bixin kara?)</h3>
+                <p>Qof kasta oo caafimaad qaba, miisaankiisuna uu ka sarreeyo 50kg, da'diisuna ay u dhaxayso 18 ilaa 65 sano, isla markaana laga helay qiyaasta hemoglobin-ta saxda ah waa uu bixin karaa dhiig.</p>
+            </div>
+
+            
+            <div class="faq-clean-card">
+                <h3><span>•</span> Safety Standards (Ma badbaado baa nidaamku?)</h3>
+                <p>Haa, gabi ahaanba waa badbaado. Dhammaan agabka iyo tijaabooyinka laboratory-ga la isticmaalayo waa kuwo sterile ah oo hal mar kaliya loo adeegsado qofka si loo hubiyo badqabka buuxa.</p>
+            </div>
+
+           
+            <div class="faq-clean-card">
+                <h3><span>•</span> Donation Intervals (Imisa jeer baa la bixin karaa?)</h3>
+                <p>Ragga (Male) waxay dhiigga bixin karaan 3-dii biloodba hal mar, halka dumarka (Female) ay bixin karaan 4-tii biloodba hal mar, si jidhku u helo waqti ku filan oo uu dib ugu soo saaro dhiigga.</p>
+            </div>
+
+           
+            <div class="faq-clean-card">
+                <h3><span>•</span> Post-Donation Care (Maxaa la gudboon dhiig-bixiyaha?)</h3>
+                <p>Dhiig-bixinta ka dib, waxaa lagu taliyaa in qofku uu nasto ugu yaraan 10 ilaa 15 daqiiqo, qaato cabitaan ama cunto fudud, oo uu iska ilaaliyo shaqooyinka culus saacadaha xiga.</p>
+            </div>
+
+        </div>
+    </div>
+
+   
+    <div class="container bottom-comment-section">
+        <div class="custom-question-box">
+            <h4>Any Questions?</h4>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Your question has been submitted successfully!');">
+                <textarea class="textbook-input-field" placeholder="Type your question here..." required></textarea>
+                <button type="submit" class="ask-btn">Submit Question</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <div class="footer-block">
+        <div class="container">
+            <p>&copy; 2026 <span class="brand-highlight">BloodLife</span> Management System. All Rights Reserved.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

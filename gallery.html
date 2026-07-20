@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLife - Gallery & Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        
+        .header-block {
+            background-color: #D2143A;
+            border-bottom: 2px solid #b00f2e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-text h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D2143A;
+            background-color: #ffffff;
+        }
+
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+       
+        .gallery-section {
+            padding: 60px 0;
+            min-height: 75vh;
+        }
+
+        .gallery-title {
+            text-align: center;
+            color: #D2143A;
+            margin-bottom: 15px;
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .gallery-subtitle {
+            text-align: center;
+            color: #555555;
+            margin-bottom: 50px;
+            font-size: 18px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #e5e7eb;
+        }
+
+        .card-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-info h3 {
+            color: #D2143A;
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-info p {
+            color: #555555;
+            font-size: 15px;
+        }
+
+        
+        .footer-block {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 35px 0;
+            text-align: center;
+            border-top: 3px solid #D2143A;
+        }
+
+        .brand-highlight {
+            color: #D2143A;
+            font-weight: 700;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+                
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 15px);
+                
+                left: -5%;
+                width: 110%;
+                background-color: #D2143A;
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+               
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+                border-radius: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #D2143A;
+                background-color: #ffffff;
+            }
+
+            
+            .menu-toggle:checked~.nav-links {
+                max-height: 350px;
+               
+            }
+
+            .gallery-section {
+                padding: 40px 0;
+            }
+
+            .gallery-title {
+                font-size: 30px;
+            }
+
+            .gallery-subtitle {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .gallery-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   
+    <div class="header-block">
+        <div class="container header-container">
+            <div class="logo-text">
+                <h1>BloodLife</h1>
+            </div>
+
+            
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="gallery.html" class="active">Gallery & Data</a>
+                <a href="booking.html">Booking</a>
+                <a href="help.html">Help</a>
+                <a href="about.html">About Us</a>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="gallery-section">
+        <div class="container">
+            <div class="gallery-title">Our Gallery Events</div>
+            <div class="gallery-subtitle">Daawo sawirrada iyo dhacdooyinka muhiimka ah ee nidaamka guud ee gurmadka iyo
+                dhiig-bixinta ee bulshada halkan ka muuqda.</div>
+
+            <div class="gallery-grid">
+
+                
+                <div class="gallery-card">
+                    <img src="compagin.jpg" alt="Blood Donation Event">
+                    <div class="card-info">
+                        <h3>Donation Campaign</h3>
+                        <p>Ololihii guud ee gurmadka dhiig-bixinta ee bulshada, kaas oo ay ka qaybgaleen muwaadiniin
+                            badan oo firfircoon.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card">
+                    <img src="hospit.jpg" alt="Hospital Support">
+                    <div class="card-info">
+                        <h3>Hospital Delivery Team</h3>
+                        <p>U wareejinta dhiigga si badbaado leh loogu gaarsiinayo emergency centers iyo dadka qaba
+                            urgent medical assistance.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card">
+                    <img src="certifct.jpg" alt="Certified Donors">
+                    <div class="card-info">
+                        <h3>Our Proud Heroes</h3>
+                        <p>Shahaado sharaf la siinayo certified donors-ka sida joogtada ah u badbaadiya nolosha dadka
+                            tabaalaysan.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card">
+                    <img src="blood.jpg" alt="Blood Bags">
+                    <div class="card-info">
+                        <h3>Blood Storage Lab</h3>
+                        <p>Ururinta iyo ilaalinta kuleylka ku habboon ee blood storage bags intii uu socday ololihii
+                            ballaarnaa ee jaamacadda.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card">
+                    <img src="check.jpg" alt="Testing">
+                    <div class="card-info">
+                        <h3>Medical Checkup</h3>
+                        <p>Khubarada caafimaadka oo si xirfad leh u samaynaya hemoglobin level checks ka hor inta aan la
+                            oggolaan dhiig-bixinta.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card">
+                    <img src="volunt.jpg" alt="Volunteer Team">
+                    <div class="card-info">
+                        <h3>Volunteer Support</h3>
+                        <p>Kooxda isbaddal-doonka ah ee abaabulayay wacyigelinta bulshada si loo kordhiyo badbaadinta
+                            nolosha ee blood donation.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="footer-block">
+        <div class="container">
+            <p>&copy; 2026 <span class="brand-highlight">BloodLife</span> Management System. All Rights Reserved.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLife - Home</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        
+        .header-block {
+            background-color: #D2143A;
+            border-bottom: 2px solid #b00f2e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-text h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D2143A;
+            background-color: #ffffff;
+        }
+
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        
+        .hero-block {
+            background-color: #ffffff;
+            padding: 80px 0;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .hero-left-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-left-content h2 {
+            font-size: 48px;
+            color: #D2143A;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-left-content p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: #4b5563;
+        }
+
+        .main-button {
+            display: inline-block;
+            background-color: #D2143A;
+            color: #ffffff;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(210, 20, 58, 0.2);
+        }
+
+        .main-button:hover {
+            background-color: #b00f2e;
+        }
+
+        
+        .hero-right-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-right-image img {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 5px solid #fff;
+            outline: 2px solid #D2143A;
+        }
+
+        
+        .main-content-block {
+            padding: 80px 0;
+            background-color: #D2143A;
+            color: #ffffff;
+        }
+
+        .block-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .cards-flex-wrapper {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .info-card-box {
+            flex: 1;
+            min-width: 280px;
+            background-color: #ffffff;
+            color: #222222;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-badge-number {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            line-height: 55px;
+            background-color: #D2143A;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: 25px;
+        }
+
+        .info-card-box h3 {
+            color: #D2143A;
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .info-card-box p {
+            font-size: 16px;
+            color: #555555;
+        }
+
+        
+        .footer-block {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 35px 0;
+            text-align: center;
+            border-top: 3px solid #D2143A;
+        }
+
+        .brand-highlight {
+            color: #D2143A;
+            font-weight: 700;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+                
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 15px);
+                /* Si uu si toos ah hoos ugu dhaco header-ka */
+                left: -5%;
+                width: 110%;
+                background-color: #D2143A;
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                /* Qari bilowga hore */
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+                border-radius: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #D2143A;
+                background-color: #ffffff;
+            }
+
+            
+            .menu-toggle:checked~.nav-links {
+                max-height: 350px;
+                
+            }
+
+            .hero-block {
+                padding: 40px 0;
+            }
+
+            .hero-container {
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero-left-content h2 {
+                font-size: 34px;
+            }
+
+            .hero-left-content p {
+                font-size: 16px;
+                margin-bottom: 25px;
+            }
+
+            .hero-right-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .main-content-block {
+                padding: 50px 0;
+            }
+
+            .block-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .info-card-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <div class="header-block">
+        <div class="container header-container">
+            <div class="logo-text">
+                <h1>BloodLife</h1>
+            </div>
+
+            
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="gallery.html">Gallery & Data</a>
+                <a href="booking.html">Booking</a>
+                <a href="help.html">Help</a>
+                <a href="about.html">About Us</a>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="hero-block">
+        <div class="container hero-container">
+            <div class="hero-left-content">
+                <h2>Blood Donation System</h2>
+                <p>Ku soo dhawaada fududeeyaha qaaraan-bixinta dhiigga. Tabarucaadaada iyo deeqdaada dhiig waxay
+                    badbaadin kartaa nolosha qof bini'aadam ah. Our web system is fully automated si aad si fudud ugu
+                    noqoto certified donor maanta.</p>
+                <a href="booking.html" class="main-button">Register As Donor Now</a>
+            </div>
+            <div class="hero-right-image">
+                <img src="bg.jpg" alt="BloodLife System Graphic">
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="main-content-block">
+        <div class="container">
+            <div class="block-title">How It Works</div>
+            <div class="cards-flex-wrapper">
+                
+                <div class="info-card-box">
+                    <div class="card-badge-number">1</div>
+                    <h3>Online Registration</h3>
+                    <p>Buuxi foomka codsiga adiga oo si ammaan ah u galinaya dhamaan medical information-kaaga aasaasiga
+                        ah si aad ugu biirto liiska bedbaadiyayaasha.</p>
+                </div>
+                
+                <div class="info-card-box">
+                    <div class="card-badge-number">2</div>
+                    <h3>Blood Checkup</h3>
+                    <p>Waxaa laguu samaynayaa quick check-up iyo baaritaan caafimaad si loo xaqiijiyo badqabka dhiigga
+                        iyo in aad buuxisay dhamaan health standards-ka.</p>
+                </div>
+                
+                <div class="info-card-box">
+                    <div class="card-badge-number">3</div>
+                    <h3>Saving Lives</h3>
+                    <p>Dhiigga aad ku deeqday waxaa si habsamid leh loogu wareejinayaa emergency hospitals-ka iyo dadka
+                        dhiig-shubista u baahan si loo badbaadiyo noloshooda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="footer-block">
+        <div class="container">
+            <p>&copy; 2026 <span class="brand-highlight">BloodLife</span> Management System. All Rights Reserved.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>
